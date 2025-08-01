@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UZ MASTER</title>
+</head>
+<body>
+ <form id="myForm">
+  <input type="text" name="ism" placeholder="Ism" required pattern="[A-Za-z\p{L} ]{2,}" title="Kamida 2 ta harf, faqat harflar" />
+  
+  <input type="text" name="familiya" placeholder="Familiya" required pattern="[A-Za-z\p{L} ]{2,}" title="Kamida 2 ta harf, faqat harflar" />
+  
+  <input type="tel" name="raqam" placeholder="+998901234567" required pattern="^\+998\d{9}$" title="Format: +998901234567" />
+  
+  <input type="email" name="email" placeholder="example@mail.com" required />
+
+  <button type="submit">Yuborish</button>
+</form>
+<script>
+  document.getElementById('myForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const ism = e.target.ism.value.trim();
+    const familiya = e.target.familiya.value.trim();
+    const raqam = e.target.raqam.value.trim();
+    const email = e.target.email.value.trim();
+
+    const raqamRegex = /^\+998\d{9}$/;
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const matnRegex = /^[A-Za-z\p{L} ]{2,}$/u;
+
+    if (!matnRegex.test(ism)) {
+      alert("Ism noto‘g‘ri kiritilgan.");
+      return;
+    }
+
+    if (!matnRegex.test(familiya)) {
+      alert("Familiya noto‘g‘ri kiritilgan.");
+      return;
+    }
+
+    if (!raqamRegex.test(raqam)) {
+      alert("Telefon raqami noto‘g‘ri. Masalan: +998901234567");
+      return;
+    }
+
+    if (!emailRegex.test(email)) {
+      alert("Email noto‘g‘ri formatda.");
+      return;
+    }
+
+    alert("Barcha ma’lumotlar to‘g‘ri!");
+    // bu yerda formni serverga yuborish yoki boshqa ish qilsa bo‘ladi
+  });
+</script>
+
+ 
+</body>
+</html>
